@@ -16,19 +16,30 @@ const Cart: React.FC<CartProps> = ({ cartItems, onClear, onConfirm }) => {
         </Typography>
 
         {cartItems.length === 0 ? (
-          <Typography variant="body1">No hay elementos en el carrito</Typography>
+          <Typography variant="body1">
+            No hay elementos en el carrito
+          </Typography>
         ) : (
           cartItems.map((item, index) => (
             <Box key={index} sx={{ marginBottom: 2 }}>
               <Typography variant="h6">{item.movieTitle}</Typography>
               <Typography variant="body2">
-                Asientos: {item.seats.map((seat, seatIndex) => `${seat.row}${seat.number}`).join(", ")}
+                Asientos:{" "}
+                {item.seats
+                  .map((seat, seatIndex) => `${seat.fila}${seat.numero}`)
+                  .join(", ")}
               </Typography>
             </Box>
           ))
         )}
 
-        <Box sx={{ marginTop: 2, display: "flex", justifyContent: "space-between" }}>
+        <Box
+          sx={{
+            marginTop: 2,
+            display: "flex",
+            justifyContent: "space-between",
+          }}
+        >
           <Button variant="outlined" onClick={onClear}>
             Vaciar carrito
           </Button>

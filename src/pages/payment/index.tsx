@@ -15,6 +15,7 @@ import { getClient, getCajero } from "@/utils/data";
 import { Client, Empleado } from "@/types/client";
 import axios from "axios";
 import { useRouter } from "next/router";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 const Payment = () => {
@@ -30,9 +31,13 @@ const Payment = () => {
   const [cashierError, setCashierError] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
+  const [subtotal, setSubtotal] = useState(0);
+  const [descuento, setDescuento] = useState(0);
+  const [totalFinal, setTotalFinal] = useState(0);
+
   const handleClientDocChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setClientDoc(e.target.value);
-    setClientError(false); // reset error al cambiar input
+    setClientError(false);
   };
 
   const handleCashierDocChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -68,6 +73,29 @@ const Payment = () => {
     }
   };
 
+  useEffect(() => {
+    const seatCart = JSON.parse(localStorage.getItem("seat_cart") || "[]");
+    const snackCart = JSON.parse(localStorage.getItem("snack_cart") || "[]");
+
+    const seatTotal = seatCart.length * 10;
+    const snackTotal = snackCart.reduce(
+      (sum: number, snack: any) =>
+        sum + (snack.precio || 0) * (snack.cantidad || 1),
+      0
+    );
+
+    const rawSubtotal = seatTotal + snackTotal;
+    setSubtotal(rawSubtotal);
+
+    const porcentaje = clientData?.descuento_personalizado || 0;
+    setDescuento(porcentaje);
+
+    const descuentoValor = (rawSubtotal * porcentaje) / 100;
+    const totalConDescuento = rawSubtotal - descuentoValor;
+
+    setTotalFinal(totalConDescuento);
+  }, [clientData]);
+
   const handleSubmitPayment = async () => {
     if (!clientData || !cashierData || !paymentMethod) return;
 
@@ -80,7 +108,6 @@ const Payment = () => {
         return;
       }
 
-      // Compra de boletos
       for (const seat of seatCart) {
         if (seat.selected) {
           try {
@@ -190,13 +217,25 @@ const Payment = () => {
         </Select>
       </FormControl>
 
+      <Box sx={{ mt: 4 }}>
+        <Typography variant="body1">
+          Subtotal: ${subtotal.toFixed(2)}
+        </Typography>
+        <Typography variant="body1">
+          Descuento: {descuento}% (${((subtotal * descuento) / 100).toFixed(2)})
+        </Typography>
+        <Typography variant="h6" sx={{ mt: 1 }}>
+          Total a pagar: ${totalFinal.toFixed(2)}
+        </Typography>
+      </Box>
+
       {errorMessage && (
         <Alert severity="error" sx={{ mb: 2 }}>
           {errorMessage}
         </Alert>
       )}
 
-      <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
+      <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 3 }}>
         <Button
           variant="contained"
           color="primary"

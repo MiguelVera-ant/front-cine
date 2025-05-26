@@ -1,7 +1,7 @@
 import axios from "axios";
 import { Movie, Funciones, Seat } from "../types/movie";
 import { Snack } from "../types/snack";
-import { Client, Empleado } from "@/types/client";
+import { Client, Empleado, TipoCliente } from "@/types/client";
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export async function fetchMovies(): Promise<Movie[]> {
@@ -13,6 +13,26 @@ export async function fetchMovies(): Promise<Movie[]> {
     }));
   } catch (error) {
     console.error("Error al obtener películas:", error);
+    return [];
+  }
+}
+
+export async function fetchClientes(): Promise<Client[]> {
+  try {
+    const response = await axios.get(`${API_URL}/clientes`);
+    return response.data;
+  } catch (error) {
+    console.error("Error al obtener clientes:", error);
+    return [];
+  }
+}
+
+export async function fetchTipoCliente(): Promise<TipoCliente[]> {
+  try {
+    const response = await axios.get(`${API_URL}/tipo_clientes`);
+    return response.data;
+  } catch (error) {
+    console.error("Error al obtener tipos de clientes:", error);
     return [];
   }
 }
@@ -90,5 +110,37 @@ export async function getCajero(empleado_id: string): Promise<Empleado | null> {
   } catch (error) {
     console.error("Error al obtener el cajero:", error);
     return null;
+  }
+}
+
+export async function gesClient(data: {
+  id_persona?: number;
+  nombre: string;
+  apellido: string;
+  documento: string;
+  email: string;
+  telefono: string;
+  fecha_nacimiento: string;
+  id_tipo_cliente: number;
+  descuento_personalizado?: number;
+  observaciones_personalizadas?: string;
+}) {
+  try {
+    const response = await axios.post(`${API_URL}/registrar_cliente`, {
+      id_persona: data.id_persona,
+      nombre: data.nombre,
+      apellido: data.apellido,
+      documento: data.documento,
+      email: data.email,
+      telefono: data.telefono,
+      fecha_nacimiento: data.fecha_nacimiento,
+      id_tipo_cliente: data.id_tipo_cliente,
+      descuento: data.descuento_personalizado ?? 0.0,
+      observacion: data.observaciones_personalizadas ?? "",
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Error al registrar o actualizar cliente:", error);
+    throw error;
   }
 }
