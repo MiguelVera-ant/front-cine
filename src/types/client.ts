@@ -12,12 +12,6 @@ export interface Client {
   observaciones_personalizadas?: string;
 }
 
-export interface Empleado {
-  id_persona: number;
-  nombre: string;
-  apellido: string;
-}
-
 export interface TipoCliente {
   id_tipo_cliente: number;
   nombre: string;

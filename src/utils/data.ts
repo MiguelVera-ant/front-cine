@@ -1,7 +1,8 @@
 import axios from "axios";
 import { Movie, Funciones, Seat } from "../types/movie";
 import { Snack } from "../types/snack";
-import { Client, Empleado, TipoCliente } from "@/types/client";
+import { Client, TipoCliente } from "@/types/client";
+import { Empleado, Cargo } from "@/types/empleado";
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export async function fetchMovies(): Promise<Movie[]> {
@@ -27,12 +28,32 @@ export async function fetchClientes(): Promise<Client[]> {
   }
 }
 
+export async function fetchEmpleados(): Promise<Empleado[]> {
+  try {
+    const response = await axios.get(`${API_URL}/empleados`);
+    return response.data;
+  } catch (error) {
+    console.error("Error al obtener empleados:", error);
+    return [];
+  }
+}
+
 export async function fetchTipoCliente(): Promise<TipoCliente[]> {
   try {
     const response = await axios.get(`${API_URL}/tipo_clientes`);
     return response.data;
   } catch (error) {
     console.error("Error al obtener tipos de clientes:", error);
+    return [];
+  }
+}
+
+export async function fetchCargos(): Promise<Cargo[]> {
+  try {
+    const response = await axios.get(`${API_URL}/cargos`);
+    return response.data;
+  } catch (error) {
+    console.error("Error al obtener tipos de empleados:", error);
     return [];
   }
 }
@@ -83,6 +104,23 @@ export async function getSnacks(): Promise<Snack[]> {
   } catch (error) {
     console.error("Error al obtener snacks:", error);
     return [];
+  }
+}
+
+export async function getEmpleado(
+  empleado_id: string
+): Promise<Empleado | null> {
+  try {
+    const response = await axios.post(
+      `${API_URL}/consultar_empleado_documento`,
+      {
+        documento: empleado_id,
+      }
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error al obtener el empleado:", error);
+    return null;
   }
 }
 
@@ -141,6 +179,40 @@ export async function gesClient(data: {
     return response.data;
   } catch (error) {
     console.error("Error al registrar o actualizar cliente:", error);
+    throw error;
+  }
+}
+
+export async function gesEmpleado(data: {
+  id_persona?: number;
+  nombre: string;
+  apellido: string;
+  documento: string;
+  email: string;
+  telefono: string;
+  fecha_nacimiento: string;
+  id_cargo: number;
+  salario: number;
+  horario: string;
+  departamento?: string;
+}) {
+  try {
+    const response = await axios.post(`${API_URL}/registrar_empleado`, {
+      id_persona: data.id_persona,
+      nombre: data.nombre,
+      apellido: data.apellido,
+      documento: data.documento,
+      email: data.email,
+      telefono: data.telefono,
+      fecha_nacimiento: data.fecha_nacimiento,
+      id_cargo: data.id_cargo,
+      salario: data.salario,
+      horario: data.horario,
+      departamento: data.departamento ?? "",
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Error al registrar o actualizar empleado:", error);
     throw error;
   }
 }

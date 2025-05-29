@@ -58,8 +58,8 @@ const Header = () => {
           <Link href="/snacks" passHref>
             <Button color="inherit">Confiteria</Button>
           </Link>
-          <Link href="/promotions" passHref>
-            <Button color="inherit">Promociones</Button>
+          <Link href="/employees" passHref>
+            <Button color="inherit">Empleados</Button>
           </Link>
         </Box>
         <Box>
