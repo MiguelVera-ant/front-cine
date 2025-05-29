@@ -12,7 +12,8 @@ import {
   Alert,
 } from "@mui/material";
 import { getClient, getCajero } from "@/utils/data";
-import { Client, Empleado } from "@/types/client";
+import { Client } from "@/types/client";
+import { Empleado } from "@/types/empleado";
 import axios from "axios";
 import { useRouter } from "next/router";
 
