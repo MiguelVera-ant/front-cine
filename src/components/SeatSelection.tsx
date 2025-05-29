@@ -29,8 +29,6 @@ const SeatSelection: React.FC<SeatSelectionProps> = ({
 }) => {
   const router = useRouter();
   const [seats, setSeats] = useState<Seat[][]>([]);
-  const [loading, setLoading] = useState(true);
-  const [ticketCount, setTicketCount] = useState(1);
   const [openDialog, setOpenDialog] = useState(false);
   const [cart, setCart] = useState<Seat[]>([]);
   const [confirmado, setConfirmado] = useState(false);
@@ -39,7 +37,6 @@ const SeatSelection: React.FC<SeatSelectionProps> = ({
 
   useEffect(() => {
     const fetchSeats = async () => {
-      setLoading(true);
       const flatSeats = await getAsientos(showtime.id_funcion);
 
       const storedCart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
@@ -59,7 +56,6 @@ const SeatSelection: React.FC<SeatSelectionProps> = ({
       const grouped = groupSeatsByRow(flatWithAvailability);
       setSeats(grouped);
       setCart(storedCart);
-      setLoading(false);
     };
 
     fetchSeats();
@@ -85,7 +81,7 @@ const SeatSelection: React.FC<SeatSelectionProps> = ({
 
   const toggleSeat = (rowIndex: number, seatIndex: number) => {
     const seat = seats[rowIndex][seatIndex];
-    if (seat.ocupado) return;
+    if (seat.ocupado || !seat.available) return;
 
     const updatedSeats = seats.map((row, rIdx) =>
       row.map((s, sIdx) =>
@@ -122,7 +118,6 @@ const SeatSelection: React.FC<SeatSelectionProps> = ({
     setSeats(updatedSeats);
     setCart(newCart);
     setOpenDialog(false);
-    setTicketCount(1);
   };
 
   const handleRemoveFromCart = (seatToRemove: Seat) => {
@@ -219,16 +214,19 @@ const SeatSelection: React.FC<SeatSelectionProps> = ({
                         justifyContent: "center",
                         backgroundColor: seat.selected
                           ? "secondary.main"
-                          : seat.ocupado
+                          : seat.ocupado || !seat.available
                           ? "grey.500"
                           : seat.tipo === "VIP"
                           ? "success.main"
                           : "primary.main",
                         color: "white",
                         borderRadius: "4px",
-                        cursor: !seat.ocupado ? "pointer" : "not-allowed",
+                        cursor:
+                          !seat.ocupado || !seat.available
+                            ? "pointer"
+                            : "not-allowed",
                         "&:hover": {
-                          opacity: !seat.ocupado ? 0.8 : 1,
+                          opacity: !seat.ocupado || !seat.available ? 0.8 : 1,
                         },
                       }}
                     >

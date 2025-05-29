@@ -1,7 +1,7 @@
 export interface Showtime extends Funciones {
   fecha_hora: string;
   sala: string;
-  seats?: Seat[][]; 
+  seats?: Seat[][];
 }
 
 export interface Seat {
@@ -11,6 +11,7 @@ export interface Seat {
   tipo: string;
   ocupado: boolean;
   selected: boolean;
+  available?: boolean;
 }
 
 export interface Movie {
