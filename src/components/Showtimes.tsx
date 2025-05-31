@@ -101,7 +101,13 @@ const Showtimes: React.FC<ShowtimesProps> = ({ movies }) => {
                   <ScheduleIcon />
                 </Avatar>
                 <Typography variant="h6" component="div">
-                  {showtime.fecha_hora}
+                  {new Date(showtime.fecha_hora).toLocaleString("es-ES", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
                 </Typography>
                 <Typography
                   variant="body2"

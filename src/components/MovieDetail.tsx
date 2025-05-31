@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import SeatSelection from "./SeatSelection"; // Asegúrate de que la ruta sea correcta
+import SeatSelection from "./SeatSelection";
 import { Box, Typography, Button, Paper, Avatar } from "@mui/material";
 import { Schedule as ScheduleIcon } from "@mui/icons-material";
-import { Showtime, Movie, Funciones } from "../types/movie"; // Asegúrate de que los tipos estén correctamente definidos
+import { Showtime, Movie, Funciones } from "../types/movie";
 
 interface MovieDetailProps {
   movie: Movie;
@@ -12,28 +12,27 @@ interface MovieDetailProps {
 const MovieDetail: React.FC<MovieDetailProps> = ({ movie, showtimes }) => {
   const [selectedShowtime, setSelectedShowtime] = useState<Showtime | null>(
     null
-  ); // Función seleccionada
+  );
 
   const handleShowtimeSelect = (showtime: Showtime) => {
-    console.log("Showtime seleccionado:", showtime); // <- Agrega esto
+    console.log("Showtime seleccionado:", showtime);
     setSelectedShowtime(showtime);
   };
 
   const handleBack = () => {
-    setSelectedShowtime(null); // Regresar a la vista principal
+    setSelectedShowtime(null);
   };
 
   const handleConfirmSelection = (
     selectedSeats: any[],
     ticketCount: number
   ) => {
-    // Confirmar la selección de asientos y boletos
     alert(
       `Reserva confirmada para ${ticketCount} boleto(s) en asientos: ${selectedSeats
         .map((s) => `${s.row}${s.number}`)
         .join(", ")}`
     );
-    setSelectedShowtime(null); // Limpiar la selección después de confirmar
+    setSelectedShowtime(null);
   };
 
   if (selectedShowtime) {
@@ -84,7 +83,15 @@ const MovieDetail: React.FC<MovieDetailProps> = ({ movie, showtimes }) => {
               <Avatar sx={{ bgcolor: "primary.main", mb: 1, mx: "auto" }}>
                 <ScheduleIcon />
               </Avatar>
-              <Typography variant="h6">{showtime.fecha_hora}</Typography>
+              <Typography variant="h6">
+                {new Date(showtime.fecha_hora).toLocaleString("es-ES", {
+                  day: "2-digit",
+                  month: "2-digit",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
+              </Typography>
               <Typography variant="body2">Sala: {showtime.sala}</Typography>
               <Typography variant="body2">
                 Formato: {showtime.formato}

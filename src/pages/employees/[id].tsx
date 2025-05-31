@@ -14,7 +14,7 @@ import {
   FormControl,
 } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
-import { getEmpleado, gesEmpleado, fetchCargos } from "@/utils/data";
+import { getEmpleado, editEmpleado, fetchCargos } from "@/utils/data";
 import { Empleado, Cargo } from "@/types/empleado";
 
 const EmpleadoDetalles: React.FC = () => {
@@ -56,6 +56,7 @@ const EmpleadoDetalles: React.FC = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
+      [name]: value,
     }));
   };
 
@@ -89,14 +90,16 @@ const EmpleadoDetalles: React.FC = () => {
     try {
       setSaving(true);
 
-      await gesEmpleado({
+      await editEmpleado({
         id_persona: empleado?.id_persona ?? formData.id_persona,
-        nombre: formData.nombre ?? "",
-        apellido: formData.apellido ?? "",
-        documento: formData.documento ?? "",
-        email: formData.email ?? "",
-        telefono: formData.telefono ?? "",
-        fecha_nacimiento: formData.fecha_nacimiento ?? "",
+        persona: {
+          nombre: formData.nombre,
+          apellido: formData.apellido,
+          documento: formData.documento,
+          email: formData.email,
+          telefono: formData.telefono,
+          fecha_nacimiento: formData.fecha_nacimiento,
+        },
         id_cargo: formData.id_cargo ?? 0,
         salario: formData.salario ?? 0,
         horario: formData.horario ?? "",
@@ -114,7 +117,7 @@ const EmpleadoDetalles: React.FC = () => {
   if (!router.isReady || loading) {
     return (
       <Box sx={{ p: 4, textAlign: "center" }}>
-        <Typography variant="h6">Cargando cliente...</Typography>
+        <Typography variant="h6">Cargando empleado...</Typography>
       </Box>
     );
   }

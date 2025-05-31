@@ -14,7 +14,7 @@ import {
   FormControl,
 } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
-import { gesEmpleado, fetchCargos } from "@/utils/data";
+import { createEmpleado, fetchCargos } from "@/utils/data";
 import { Empleado, Cargo } from "@/types/empleado";
 
 const EmpleadoDetalles: React.FC = () => {
@@ -67,22 +67,24 @@ const EmpleadoDetalles: React.FC = () => {
     try {
       setSaving(true);
 
-      await gesEmpleado({
-        nombre: formData.nombre ?? "",
-        apellido: formData.apellido ?? "",
-        documento: formData.documento ?? "",
-        email: formData.email ?? "",
-        telefono: formData.telefono ?? "",
-        fecha_nacimiento: formData.fecha_nacimiento ?? "",
+      await createEmpleado({
+        persona: {
+          nombre: formData.nombre ?? "",
+          apellido: formData.apellido ?? "",
+          documento: formData.documento ?? "",
+          email: formData.email ?? "",
+          telefono: formData.telefono ?? "",
+          fecha_nacimiento: formData.fecha_nacimiento ?? "",
+        },
         id_cargo: formData.id_cargo ?? 0,
         salario: formData.salario ?? 0,
         horario: formData.horario ?? "",
         departamento: formData.departamento ?? "",
       });
 
-      alert("Empleado actualizado con éxito");
+      alert("Empleado creado con éxito");
     } catch (e) {
-      alert("Error actualizando empleado");
+      alert("Error creando empleado");
     } finally {
       setSaving(false);
     }

@@ -14,7 +14,7 @@ import {
   FormControl,
 } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
-import { gesClient, fetchTipoCliente } from "@/utils/data"; // Aquí es donde realizamos la creación
+import { createClient, fetchTipoCliente } from "@/utils/data"; // Aquí es donde realizamos la creación
 import { Client, TipoCliente } from "@/types/client";
 
 const NuevoCliente: React.FC = () => {
@@ -67,13 +67,15 @@ const NuevoCliente: React.FC = () => {
 
     try {
       setSaving(true);
-      await gesClient({
-        nombre: formData.nombre,
-        apellido: formData.apellido,
-        documento: formData.documento,
-        email: formData.email,
-        telefono: formData.telefono,
-        fecha_nacimiento: formData.fecha_nacimiento,
+      await createClient({
+        persona: {
+          nombre: formData.nombre,
+          apellido: formData.apellido,
+          documento: formData.documento,
+          email: formData.email,
+          telefono: formData.telefono,
+          fecha_nacimiento: formData.fecha_nacimiento,
+        },
         id_tipo_cliente: formData.id_tipo_cliente,
         descuento_personalizado: formData.descuento_personalizado ?? 0.0,
         observaciones_personalizadas:

@@ -3,11 +3,25 @@ import { Movie, Funciones, Seat } from "../types/movie";
 import { Snack } from "../types/snack";
 import { Client, TipoCliente } from "@/types/client";
 import { Empleado, Cargo } from "@/types/empleado";
+import { Persona } from "@/types/persona";
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export async function fetchMovies(): Promise<Movie[]> {
   try {
-    const response = await axios.get(`${API_URL}/peliculas`);
+    const response = await axios.get(`${API_URL}/peliculas_funciones_activas`);
+    return response.data.map((movie: any) => ({
+      ...movie,
+      imagen: "https://via.placeholder.com/300x450?text=Sin+Imagen",
+    }));
+  } catch (error) {
+    console.error("Error al obtener películas:", error);
+    return [];
+  }
+}
+
+export async function fetchNews(): Promise<Movie[]> {
+  try {
+    const response = await axios.get(`${API_URL}/proximos_estrenos`);
     return response.data.map((movie: any) => ({
       ...movie,
       imagen: "https://via.placeholder.com/300x450?text=Sin+Imagen",
@@ -151,27 +165,22 @@ export async function getCajero(empleado_id: string): Promise<Empleado | null> {
   }
 }
 
-export async function gesClient(data: {
-  id_persona?: number;
-  nombre: string;
-  apellido: string;
-  documento: string;
-  email: string;
-  telefono: string;
-  fecha_nacimiento: string;
+export async function createClient(data: {
+  persona: Persona;
   id_tipo_cliente: number;
   descuento_personalizado?: number;
   observaciones_personalizadas?: string;
 }) {
   try {
     const response = await axios.post(`${API_URL}/registrar_cliente`, {
-      id_persona: data.id_persona,
-      nombre: data.nombre,
-      apellido: data.apellido,
-      documento: data.documento,
-      email: data.email,
-      telefono: data.telefono,
-      fecha_nacimiento: data.fecha_nacimiento,
+      persona: {
+        nombre: data.persona.nombre,
+        apellido: data.persona.apellido,
+        documento: data.persona.documento,
+        email: data.persona.email,
+        telefono: data.persona.telefono,
+        fecha_nacimiento: data.persona.fecha_nacimiento,
+      },
       id_tipo_cliente: data.id_tipo_cliente,
       descuento: data.descuento_personalizado ?? 0.0,
       observacion: data.observaciones_personalizadas ?? "",
@@ -183,21 +192,20 @@ export async function gesClient(data: {
   }
 }
 
-export async function gesEmpleado(data: {
-  id_persona?: number;
+export async function editClient(data: {
+  id_persona: number;
   nombre: string;
   apellido: string;
   documento: string;
   email: string;
   telefono: string;
   fecha_nacimiento: string;
-  id_cargo: number;
-  salario: number;
-  horario: string;
-  departamento?: string;
+  id_tipo_cliente: number;
+  descuento_personalizado?: number;
+  observaciones_personalizadas?: string;
 }) {
   try {
-    const response = await axios.post(`${API_URL}/registrar_empleado`, {
+    const response = await axios.post(`${API_URL}/actualizar_cliente`, {
       id_persona: data.id_persona,
       nombre: data.nombre,
       apellido: data.apellido,
@@ -205,6 +213,77 @@ export async function gesEmpleado(data: {
       email: data.email,
       telefono: data.telefono,
       fecha_nacimiento: data.fecha_nacimiento,
+      id_tipo_cliente: data.id_tipo_cliente,
+      descuento_personalizado: data.descuento_personalizado ?? 0.0,
+      observacion: data.observaciones_personalizadas ?? "",
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Error al registrar o actualizar cliente:", error);
+    throw error;
+  }
+}
+
+export async function eliminarEmpleado(id_persona: number) {
+  try {
+    const response = await axios.delete(`${API_URL}/eliminar_empleado`, {
+      params: { id_persona },
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Error al eliminar empleado:", error);
+    throw error;
+  }
+}
+
+export async function createEmpleado(data: {
+  persona: Persona;
+  id_cargo: number;
+  salario: number;
+  horario: string;
+  departamento?: string;
+}) {
+  try {
+    const response = await axios.post(`${API_URL}/crear_empleado`, {
+      persona: {
+        nombre: data.persona.nombre,
+        apellido: data.persona.apellido,
+        documento: data.persona.documento,
+        email: data.persona.email,
+        telefono: data.persona.telefono,
+        fecha_nacimiento: data.persona.fecha_nacimiento,
+      },
+      id_cargo: data.id_cargo,
+      salario: data.salario,
+      horario: data.horario,
+      departamento: data.departamento ?? "",
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Error al registrar o actualizar empleado:", error);
+    throw error;
+  }
+}
+
+export async function editEmpleado(data: {
+  id_persona: number;
+  persona: Persona;
+  id_cargo: number;
+  salario: number;
+  horario: string;
+  departamento?: string;
+}) {
+  try {
+    const response = await axios.post(`${API_URL}/actualizar_empleado`, {
+      id_persona: data.id_persona,
+      persona: {
+        nombre: data.persona.nombre,
+        apellido: data.persona.apellido,
+        documento: data.persona.documento,
+        email: data.persona.email,
+        telefono: data.persona.telefono,
+        fecha_nacimiento: data.persona.fecha_nacimiento,
+      },
       id_cargo: data.id_cargo,
       salario: data.salario,
       horario: data.horario,

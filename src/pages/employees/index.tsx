@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Container, Typography, Grid, Button } from "@mui/material";
 import Link from "next/link";
-import { fetchEmpleados } from "@/utils/data";
+import { fetchEmpleados, eliminarEmpleado } from "@/utils/data";
 import { Empleado } from "@/types/empleado";
 import EmpleadoCard from "@/components/EmpleadoCard";
 
@@ -23,6 +23,18 @@ export default function EmpleadoPage() {
     loadEmpleados();
   }, []);
 
+  const confirmEliminar = async (id_persona: number) => {
+    try {
+      let res = await eliminarEmpleado(id_persona);
+      setEmpleados((prev) =>
+        prev.filter((emp) => emp.id_persona !== id_persona)
+      );
+      //alert("Empleado eliminado correctamente");
+    } catch (error) {
+      console.error("Error al eliminar empleado:", error);
+    }
+  };
+
   return (
     <Container sx={{ color: "black", py: 4 }}>
       <Typography variant="h4" gutterBottom>
@@ -40,7 +52,10 @@ export default function EmpleadoPage() {
         <Grid container spacing={3}>
           {empleados.map((empleado) => (
             <Grid size={{ xs: 12, sm: 6, md: 4 }} key={empleado.id_persona}>
-              <EmpleadoCard empleado={empleado} />
+              <EmpleadoCard
+                empleado={empleado}
+                onDelete={() => confirmEliminar(empleado.id_persona)}
+              />
             </Grid>
           ))}
         </Grid>

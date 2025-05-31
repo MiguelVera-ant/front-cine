@@ -52,11 +52,14 @@ const Header = () => {
           <Link href="/" passHref>
             <Button color="inherit">Cartelera</Button>
           </Link>
+          <Link href="/news" passHref>
+            <Button color="inherit">Próximamente</Button>
+          </Link>
           <Link href="/clients" passHref>
             <Button color="inherit">Clientes</Button>
           </Link>
           <Link href="/snacks" passHref>
-            <Button color="inherit">Confiteria</Button>
+            <Button color="inherit">Confitería</Button>
           </Link>
           <Link href="/employees" passHref>
             <Button color="inherit">Empleados</Button>

@@ -42,6 +42,16 @@ const MovieCard: React.FC<MovieCardProps> = ({ movie }) => {
               <Typography variant="body2" color="text.secondary">
                 {movie.duracion_minutos} Minutos
               </Typography>
+              {movie.fecha_estreno && (
+                <Typography variant="body2" color="text.secondary">
+                  Estreno: {new Date(movie.fecha_estreno).toLocaleDateString()}
+                </Typography>
+              )}
+              {movie.clasificacion && (
+                <Typography variant="body2" color="text.secondary">
+                  Clasificación: {movie.clasificacion}
+                </Typography>
+              )}
             </Box>
           </CardContent>
         </CardActionArea>

@@ -24,6 +24,7 @@ const Payment = () => {
   const [clientDoc, setClientDoc] = useState("");
   const [cashierDoc, setCashierDoc] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("");
+  const [infoVenta, setInfoVenta] = useState({ boleto_id: 0, venta_id: 0 });
 
   const [clientData, setClientData] = useState<Client | null>(null);
   const [cashierData, setCashierData] = useState<Empleado | null>(null);
@@ -109,10 +110,13 @@ const Payment = () => {
         return;
       }
 
+      const boletosIds: number[] = [];
+      let lastVentaId = 0;
+
       for (const seat of seatCart) {
         if (seat.selected) {
           try {
-            await axios.post(`${API_URL}/comprar_boleto`, {
+            let res = await axios.post(`${API_URL}/comprar_boleto`, {
               cliente_id: clientData.id_persona,
               funcion_id: seat.funcion_id,
               asiento_id: seat.id_asiento,
@@ -120,6 +124,13 @@ const Payment = () => {
               metodo_pago: paymentMethod,
               empleado_id: cashierData.id_persona,
             });
+
+            if (res.data.boleto_id) {
+              boletosIds.push(res.data.boleto_id);
+            }
+            if (res.data.venta_id) {
+              lastVentaId = res.data.venta_id;
+            }
           } catch (error) {
             console.error("Error al comprar boleto:", error);
             setErrorMessage("Hubo un error al comprar los boletos.");
@@ -131,11 +142,12 @@ const Payment = () => {
       for (const snack of snackCart) {
         if (snack.cantidad > 0) {
           try {
-            await axios.post(`${API_URL}/comprar_snack`, {
+            let res = await axios.post(`${API_URL}/comprar_snack`, {
               cliente_id: clientData.id_persona,
               snack_id: snack.id_snack,
               cantidad: snack.cantidad,
               empleado_id: cashierData.id_persona,
+              metodo_pago: paymentMethod,
             });
           } catch (error) {
             console.error("Error al comprar snack:", error);
@@ -145,7 +157,14 @@ const Payment = () => {
         }
       }
 
-      alert("Compra realizada con éxito!");
+      alert(
+        "Compra realizada con éxito!\n" +
+          "BOLETOS: " +
+          boletosIds.join(", ") +
+          "\n" +
+          "FACTURA No: " +
+          lastVentaId
+      );
       localStorage.removeItem("seat_cart");
       localStorage.removeItem("snack_cart");
       router.push("/");

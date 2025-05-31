@@ -14,8 +14,8 @@ import {
   FormControl,
 } from "@mui/material";
 import ArrowBack from "@mui/icons-material/ArrowBack";
-import { getClient, gesClient, fetchTipoCliente } from "@/utils/data";
-import { Client, TipoCliente } from "@/types/client";
+import { getClient, editClient, fetchTipoCliente } from "@/utils/data";
+import { Persona, Client, TipoCliente } from "@/types/persona";
 
 const ClienteDetalle: React.FC = () => {
   const router = useRouter();
@@ -88,7 +88,7 @@ const ClienteDetalle: React.FC = () => {
     try {
       setSaving(true);
 
-      await gesClient({
+      await editClient({
         id_persona: cliente?.id_persona ?? formData.id_persona,
         nombre: formData.nombre ?? "",
         apellido: formData.apellido ?? "",

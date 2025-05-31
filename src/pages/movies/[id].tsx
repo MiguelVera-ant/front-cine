@@ -2,26 +2,25 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { getMovie, getFunciones } from "@/utils/data";
-import MovieDetail from "@/components/MovieDetail"; // Componente que contiene la lógica de presentación de detalles
-import { Movie, Funciones } from "@/types/movie"; // Tipos de datos para la película y funciones
+import MovieDetail from "@/components/MovieDetail";
+import { Movie, Funciones } from "@/types/movie";
 
 const MoviePage: React.FC = () => {
   const router = useRouter();
-  const { id } = router.query; // Obtener el ID de la película de la URL
+  const { id } = router.query;
 
-  const [movie, setMovie] = useState<Movie | null>(null); // Detalles de la película
-  const [showtimes, setShowtimes] = useState<Funciones[]>([]); // Funciones disponibles para la película
+  const [movie, setMovie] = useState<Movie | null>(null);
+  const [showtimes, setShowtimes] = useState<Funciones[]>([]);
 
   useEffect(() => {
-    if (!router.isReady || !id) return; // Esperar a que Next.js esté listo y tengamos el ID de la URL
+    if (!router.isReady || !id) return;
 
-    // Cargar los detalles de la película y las funciones asociadas
     const loadMovieDetails = async () => {
-      const movieData = await getMovie(Number(id)); // Obtener datos de la película
+      const movieData = await getMovie(Number(id));
       if (movieData) {
         setMovie(movieData);
 
-        const funcionesData = await getFunciones(Number(id)); // Obtener funciones para la película
+        const funcionesData = await getFunciones(Number(id));
         setShowtimes(funcionesData);
       }
     };
