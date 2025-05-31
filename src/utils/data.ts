@@ -6,6 +6,48 @@ import { Empleado, Cargo } from "@/types/empleado";
 import { Persona } from "@/types/persona";
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
+export interface topSnacksType {
+  nombre: string;
+  total_vendidos: number;
+}
+
+export interface topClientesType {
+  nombre: string;
+  apellido?: string;
+  total_gastado: number;
+}
+
+// INFORMES
+
+export async function topSnacks(): Promise<topSnacksType[]> {
+  try {
+    const response = await axios.get(`${API_URL}/snacks_top`);
+    return response.data.map((snack: any) => ({
+      nombre: snack.nombre,
+      total_vendidos: snack.total_vendidos,
+    }));
+  } catch (error) {
+    console.error("Error al obtener snacks:", error);
+    return [];
+  }
+}
+
+export async function topClients(): Promise<topClientesType[]> {
+  try {
+    const response = await axios.get(`${API_URL}/clientes_top`);
+    return response.data.map((client: any) => ({
+      nombre: client.nombre,
+      apellido: client.apellido,
+      total_gastado: client.total_gastado,
+    }));
+  } catch (error) {
+    console.error("Error al obtener clientes:", error);
+    return [];
+  }
+}
+
+//
+
 export async function fetchMovies(): Promise<Movie[]> {
   try {
     const response = await axios.get(`${API_URL}/peliculas_funciones_activas`);

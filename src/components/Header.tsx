@@ -64,6 +64,9 @@ const Header = () => {
           <Link href="/employees" passHref>
             <Button color="inherit">Empleados</Button>
           </Link>
+          <Link href="/informs" passHref>
+            <Button color="inherit">Informes</Button>
+          </Link>
         </Box>
         <Box>
           <IconButton color="inherit" component={Link} href="/cart">
